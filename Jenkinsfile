@@ -2,6 +2,11 @@ pipeline {
 
     agent any
 
+    tools {
+        jdk 'JDK25'
+        maven 'Maven-3.10.2'
+    }
+
     stages {
 
         stage('SCM Synchronization') {
@@ -14,14 +19,14 @@ pipeline {
         stage('Static Verification') {
             steps {
                 echo 'Checking Maven project...'
-                bat 'mvn validate'
+                bat 'mvn -s E:/maven-settings.xml validate'
             }
         }
 
         stage('Compilation & Automated Testing') {
             steps {
                 echo 'Compiling and testing the project...'
-                bat 'mvn clean package'
+                bat 'mvn -s E:/maven-settings.xml clean package'
             }
 
             post {
