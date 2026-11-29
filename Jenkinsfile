@@ -40,8 +40,18 @@ pipeline {
             steps {
                 echo 'Starting SonarQube analysis...'
 
-                withSonarQubeEnv('SonarQube-Local') {
-                    bat 'mvn -s E:/maven-settings.xml sonar:sonar'
+                withSonarQubeEnv(
+                    installationName: 'SonarQube-Local',
+                    credentialsId: 'sonarqube-token'
+                ) {
+                    withCredentials([
+                        string(
+                            credentialsId: 'sonarqube-token',
+                            variable: 'SONAR_TOKEN'
+                        )
+                    ]) {
+                        bat 'mvn -s E:/maven-settings.xml sonar:sonar'
+                    }
                 }
             }
         }
