@@ -1,5 +1,4 @@
 pipeline {
-
     agent any
 
     tools {
@@ -36,15 +35,26 @@ pipeline {
                 }
             }
         }
+
+        stage('SonarQube Analysis') {
+            steps {
+                echo 'Starting SonarQube analysis...'
+
+                withSonarQubeEnv('SonarQube-Local') {
+                    bat 'mvn -s E:/maven-settings.xml sonar:sonar'
+                }
+            }
+        }
+
     }
 
     post {
         success {
-            echo 'CI Pipeline completed successfully!'
+            echo 'Build and SonarQube analysis completed successfully!'
         }
 
         failure {
-            echo 'CI Pipeline failed!'
+            echo 'Pipeline failed! Check Console Output.'
         }
     }
 }
